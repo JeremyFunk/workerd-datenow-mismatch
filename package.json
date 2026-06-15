@@ -1,0 +1,14 @@
+{
+	"name": "miniflare-datenow-mistmach",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"description": "Minimal reproduction: Miniflare's Date.now behaves differently in prod vs dev.",
+	"scripts": {
+		"dev": "wrangler dev --port 8799"
+	},
+	"devDependencies": {
+		"@cloudflare/workers-types": "^4.20260603.1",
+		"wrangler": "^4.41.0"
+	}
+}
