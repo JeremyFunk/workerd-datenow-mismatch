@@ -1,12 +1,14 @@
 type ClockValues = {
     dateNow: number,
     performanceNow: number,
+    hrtimeNs: number
 }
 
 function readClocks(): ClockValues {
     return { 
         dateNow: Date.now(),
-        performanceNow: performance.now()
+        performanceNow: performance.now(),
+        hrtimeNs: (globalThis as any).process?.hrtime ? (globalThis as any).process.hrtime.bigint() : "hrtime not present."
     }
 }
 
@@ -18,6 +20,7 @@ function buildClockComparisonString(startupValues: ClockValues, requestValues: C
     log()
     log("Date.now() == " + startupValues.dateNow)
     log("performance.now() == " + startupValues.performanceNow)
+    log("process.hrtime.bigint() == " + startupValues.hrtimeNs)
     log()
     log()
 
@@ -25,6 +28,7 @@ function buildClockComparisonString(startupValues: ClockValues, requestValues: C
     log()
     log("Date.now() == " + requestValues.dateNow)
     log("performance.now() == " + requestValues.performanceNow)
+    log("process.hrtime.bigint() == " + requestValues.hrtimeNs)
 
     return lines.join("\n")
 }
